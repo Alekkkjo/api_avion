@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✈️ FlyDistance - Calculadora de Vuelos</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(125deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Animated background shapes */
+        body::before {
+            content: '';
+            position: fixed;
+            top: -50%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float-shape 20s ease-in-out infinite;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            bottom: -30%;
+            left: -10%;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(255,255,255,0.08) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float-shape 25s ease-in-out infinite reverse;
+        }
+
+        @keyframes float-shape {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(50px, -50px) scale(1.1); }
+            66% { transform: translate(-30px, 30px) scale(0.9); }
+        }
+
+        /* Glass morphism container */
+        .glass-container {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.3);
+            padding: 3rem 2.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Brand header */
+        .brand-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .brand-logo {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            border-radius: 20px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 15px 40px rgba(245, 87, 108, 0.4);
+            animation: pulse-logo 3s ease-in-out infinite;
+            transform-origin: center;
+        }
+
+        @keyframes pulse-logo {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); box-shadow: 0 20px 50px rgba(245, 87, 108, 0.6); }
+        }
+
+        .brand-title {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: white;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            margin-bottom: 0.5rem;
+            letter-spacing: -1px;
+        }
+
+        .brand-subtitle {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1rem;
+            font-weight: 400;
+        }
+
+        /* Form section with white card */
+        .input-card {
+            background: white;
+            border-radius: 25px;
+            padding: 2.5rem;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+            margin-bottom: 2rem;
+        }
+
+        .input-label {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #667eea;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .airport-input {
+            width: 100%;
+            border: 3px solid #e0e7ff;
+            border-radius: 16px;
+            padding: 1.2rem;
+            font-size: 2rem;
+            font-weight: 900;
+            text-align: center;
+            letter-spacing: 8px;
+            color: #667eea;
+            background: linear-gradient(135deg, #f5f7ff 0%, #ffffff 100%);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            text-transform: uppercase;
+        }
+
+        .airport-input:focus {
+            outline: none;
+            border-color: #667eea;
+            background: white;
+            box-shadow: 0 8px 30px rgba(102, 126, 234, 0.3), 0 0 0 6px rgba(102, 126, 234, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .airport-input::placeholder {
+            color: #c7d2fe;
+            font-weight: 700;
+        }
+
+        .swap-icon {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem 0;
+        }
+
+        .swap-button {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            color: white;
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        .swap-button:hover {
+            transform: rotate(180deg) scale(1.1);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.6);
+        }
+
+        .btn-calculate {
+            width: 100%;
+            padding: 1.2rem;
+            font-size: 1.15rem;
+            font-weight: 700;
+            border: none;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            letter-spacing: 1px;
+            transition: all 0.4s ease;
+            box-shadow: 0 15px 40px rgba(245, 87, 108, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-calculate::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .btn-calculate:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 50px rgba(245, 87, 108, 0.6);
+        }
+
+        .btn-calculate:hover::before {
+            left: 100%;
+        }
+
+        /* Results section */
+        .results-container {
+            background: white;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+            animation: slideUp 0.6s ease;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .results-header {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            padding: 1.8rem 2rem;
+            color: white;
+        }
+
+        .results-header h3 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .results-body {
+            padding: 2.5rem;
+        }
+
+        .route-display {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 2.5rem;
+            gap: 1rem;
+        }
+
+        .airport-card {
+            flex: 1;
+            background: linear-gradient(135deg, #f8faff 0%, #ffffff 100%);
+            border: 2px solid #e0e7ff;
+            border-radius: 18px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .airport-card:hover {
+            transform: translateY(-5px);
+            border-color: #667eea;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.15);
+        }
+
+        .airport-code {
+            font-size: 2rem;
+            font-weight: 900;
+            color: #667eea;
+            letter-spacing: 4px;
+            margin-bottom: 0.5rem;
+        }
+
+        .airport-name {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 0.3rem;
+        }
+
+        .airport-location {
+            font-size: 0.82rem;
+            color: #64748b;
+        }
+
+        .route-connector {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .plane-animate {
+            font-size: 2.5rem;
+            animation: fly-horizontal 2s ease-in-out infinite;
+            filter: drop-shadow(0 4px 8px rgba(102, 126, 234, 0.3));
+        }
+
+        @keyframes fly-horizontal {
+            0%, 100% { transform: translateX(-10px); }
+            50% { transform: translateX(10px); }
+        }
+
+        .distance-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1.2rem;
+        }
+
+        .distance-box {
+            background: linear-gradient(135deg, #f8faff 0%, #ffffff 100%);
+            border: 2px solid #e0e7ff;
+            border-radius: 18px;
+            padding: 1.8rem 1.2rem;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: default;
+        }
+
+        .distance-box:hover {
+            transform: translateY(-8px) scale(1.02);
+            border-color: #667eea;
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.2);
+        }
+
+        .distance-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.8rem;
+            display: block;
+            filter: drop-shadow(0 4px 10px rgba(102, 126, 234, 0.2));
+        }
+
+        .distance-value {
+            font-size: 2.2rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.4rem;
+        }
+
+        .distance-unit {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        /* Error alert */
+        .error-box {
+            background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+            border: 2px solid #f87171;
+            border-radius: 18px;
+            padding: 1.2rem 1.5rem;
+            color: #991b1b;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            animation: shake 0.5s ease;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        .footer-note {
+            text-align: center;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.85rem;
+            margin-top: 2rem;
+            font-weight: 500;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .brand-title { font-size: 2rem; }
+            .glass-container { padding: 2rem 1.5rem; }
+            .input-card { padding: 1.8rem; }
+            .airport-input { font-size: 1.5rem; letter-spacing: 5px; }
+            .route-display { flex-direction: column; }
+            .distance-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container py-5" style="max-width: 850px;">
+    <div class="glass-container">
+        
+        <!-- Brand Header -->
+        <div class="brand-header">
+            <div class="brand-logo">✈️</div>
+            <h1 class="brand-title">FlyDistance</h1>
+            <p class="brand-subtitle">Descubre la distancia real entre aeropuertos del mundo</p>
+        </div>
+
+        <!-- Input Form -->
+        <div class="input-card">
+            <form method="POST" action="">
+                {% csrf_token %}
+
+                <!-- Origin Airport -->
+                <div class="mb-4">
+                    <label class="input-label">
+                        <span>🛫</span>
+                        <span>Aeropuerto de Origen</span>
+                    </label>
+                    <input 
+                        type="text" 
+                        name="aeropuerto_origen" 
+                        class="airport-input"
+                        placeholder="JFK"
+                        maxlength="3"
+                        value="{{ aeropuerto_origen }}"
+                        required
+                    >
+                    <div class="form-text text-center mt-2" style="font-size: 0.8rem; color: #64748b;">
+                        Ejemplo: JFK, LAX, LHR, CDG
+                    </div>
+                </div>
+
+                <!-- Swap Icon -->
+                <div class="swap-icon">
+                    <button type="button" class="swap-button" onclick="swapAirports()">
+                        🔄
+                    </button>
+                </div>
+
+                <!-- Destination Airport -->
+                <div class="mb-4">
+                    <label class="input-label">
+                        <span>🛬</span>
+                        <span>Aeropuerto de Destino</span>
+                    </label>
+                    <input 
+                        type="text" 
+                        name="aeropuerto_destino" 
+                        class="airport-input"
+                        placeholder="NRT"
+                        maxlength="3"
+                        value="{{ aeropuerto_destino }}"
+                        required
+                    >
+                    <div class="form-text text-center mt-2" style="font-size: 0.8rem; color: #64748b;">
+                        Ejemplo: NRT, SYD, DXB, SIN
+                    </div>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" class="btn-calculate">
+                    🚀 Calcular Distancia
+                </button>
+            </form>
+        </div>
+
+        <!-- Error Message -->
+        {% if error %}
+        <div class="error-box">
+            <span style="font-size: 1.5rem;">⚠️</span>
+            <div>
+                <strong>Error:</strong> {{ error }}
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Results -->
+        {% if resultado %}
+        <div class="results-container">
+            <div class="results-header">
+                <h3>
+                    <span>✅</span>
+                    <span>Resultados del Cálculo</span>
+                </h3>
+                <p style="font-size: 0.85rem; opacity: 0.9; margin: 0.5rem 0 0 0;">
+                    Distancia calculada mediante la fórmula de Haversine
+                </p>
+            </div>
+
+            <div class="results-body">
+                <!-- Route Display -->
+                <div class="route-display">
+                    <!-- Origin -->
+                    <div class="airport-card">
+                        <div class="airport-code">{{ resultado.aeropuerto_origen.codigo }}</div>
+                        <div class="airport-name">{{ resultado.aeropuerto_origen.nombre }}</div>
+                        <div class="airport-location">
+                            📍 {{ resultado.aeropuerto_origen.ciudad }}, {{ resultado.aeropuerto_origen.pais }}
+                        </div>
+                    </div>
+
+                    <!-- Connector -->
+                    <div class="route-connector">
+                        <span class="plane-animate">✈️</span>
+                    </div>
+
+                    <!-- Destination -->
+                    <div class="airport-card">
+                        <div class="airport-code">{{ resultado.aeropuerto_destino.codigo }}</div>
+                        <div class="airport-name">{{ resultado.aeropuerto_destino.nombre }}</div>
+                        <div class="airport-location">
+                            📍 {{ resultado.aeropuerto_destino.ciudad }}, {{ resultado.aeropuerto_destino.pais }}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Distance Grid -->
+                <div class="distance-grid">
+                    <div class="distance-box">
+                        <span class="distance-icon">🌍</span>
+                        <div class="distance-value">{{ resultado.distancia_km }}</div>
+                        <div class="distance-unit">Kilómetros</div>
+                    </div>
+
+                    <div class="distance-box">
+                        <span class="distance-icon">🗺️</span>
+                        <div class="distance-value">{{ resultado.distancia_millas }}</div>
+                        <div class="distance-unit">Millas</div>
+                    </div>
+
+                    <div class="distance-box">
+                        <span class="distance-icon">⚓</span>
+                        <div class="distance-value">{{ resultado.distancia_millas_nauticas }}</div>
+                        <div class="distance-unit">Millas Náuticas</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Footer Note -->
+        <div class="footer-note">
+            ✈️ Las distancias representan la ruta más corta entre aeropuertos (gran círculo)
+        </div>
+
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    // Auto-uppercase inputs
+    document.querySelectorAll('.airport-input').forEach(input => {
+        input.addEventListener('input', function() {
+            const start = this.selectionStart;
+            this.value = this.value.toUpperCase();
+            this.setSelectionRange(start, start);
+        });
+    });
+
+    // Swap airports function
+    function swapAirports() {
+        const origin = document.querySelector('input[name="aeropuerto_origen"]');
+        const destination = document.querySelector('input[name="aeropuerto_destino"]');
+        const temp = origin.value;
+        origin.value = destination.value;
+        destination.value = temp;
+    }
+</script>
+
+</body>
+</html>
